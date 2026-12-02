@@ -1,0 +1,10 @@
+<h1>{{ titulo }}</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">{{ titulo }}</button>
+</form>
+
+<a href="{% url 'usuarios:registro' %}">Crear cuenta</a>
+<a href="{% url 'usuarios:iniciar_sesion' %}">Iniciar sesión</a>
