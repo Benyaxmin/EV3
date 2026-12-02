@@ -61,7 +61,7 @@ def agregar_al_carrito(request, tour_id):
 
     if tour.cupos <= 0:
         messages.warning(request, f'El tour "{tour.titulo}" no tiene cupos disponibles.')
-        return redirect('tours:tour_card_list')
+        return redirect('tours:listar_tours')
 
     carrito = _carrito_del_usuario(request)
     item, creado = ItemCarrito.objects.get_or_create(carrito=carrito, tour=tour)
@@ -220,7 +220,7 @@ def todas_las_ordenes(request):
     """Administrador: ve todas las órdenes del sistema"""
     if not (request.user.perfil.rol.nombre == 'Administrador' or request.user.is_superuser):
         messages.error(request, 'No tienes permisos para acceder a esta sección.')
-        return redirect('tours:tour_card_list')
+        return redirect('tours:listar_tours')
 
     ordenes = Orden.objects.select_related('usuario__user').order_by('-fecha')
     return render(request, 'carrito/todas_las_ordenes.html', {'ordenes': ordenes})

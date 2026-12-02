@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Mi Carrito | Turismo Arica{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <h1 class="h2 mb-0">
+        <i class="bi bi-cart3 text-warning me-2" aria-hidden="true"></i>Mi Carrito de Tours
+    </h1>
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'tours:listar_tours' %}">
+        <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Seguir explorando tours
+    </a>
+</div>
+
+{% if items %}
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Tour</th>
+                                <th class="text-end">Precio unitario</th>
+                                <th class="text-center">Cupos</th>
+                                <th class="text-end">Subtotal</th>
+                                <th class="text-center">Quitar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in items %}
+                                <tr>
+                                    <td>
+                                        <a class="fw-semibold text-decoration-none text-dark" href="{% url 'tours:detalle_tour' item.tour.pk %}">
+                                            {{ item.tour.titulo }}
+                                        </a>
+                                        <div class="small text-body-secondary">
+                                            {{ item.tour.zona }} · {{ item.tour.fecha_actividad }}
+                                        </div>
+                                    </td>
+                                    <td class="text-end">${{ item.tour.precio }}</td>
+                                    <td class="text-center">
+                                        <div class="btn-group btn-group-sm" role="group" aria-label="Modificar cupos">
+                                            <a class="btn btn-outline-secondary" href="{% url 'carrito:disminuir_item' item.id %}" title="Disminuir">
+                                                <i class="bi bi-dash" aria-hidden="true"></i>
+                                            </a>
+                                            <span class="btn btn-light disabled fw-semibold text-dark px-3">{{ item.cantidad }}</span>
+                                            <a class="btn btn-outline-secondary" href="{% url 'carrito:incrementar_item' item.id %}" title="Aumentar">
+                                                <i class="bi bi-plus" aria-hidden="true"></i>
+                                            </a>
+                                        </div>
+                                        <div class="small text-body-secondary mt-1">Máx: {{ item.tour.cupos }}</div>
+                                    </td>
+                                    <td class="text-end fw-semibold">${{ item.subtotal }}</td>
+                                    <td class="text-center">
+                                        <a class="btn btn-outline-danger btn-sm" href="{% url 'carrito:eliminar_item' item.id %}" title="Eliminar tour">
+                                            <i class="bi bi-trash" aria-hidden="true"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h2 class="h5 mb-3">Resumen de reserva</h2>
+                    <div class="d-flex justify-content-between align-items-center border-top pt-3 mb-4">
+                        <span class="fw-semibold">Total a pagar</span>
+                        <span class="h4 mb-0 text-dark fw-bold">${{ total }}</span>
+                    </div>
+                    <a class="btn btn-warning w-100 fw-semibold" href="{% url 'carrito:iniciar_pago' %}">
+                        <i class="bi bi-credit-card me-1" aria-hidden="true"></i>Pagar con Webpay
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <div class="card shadow-sm">
+        <div class="card-body p-5 text-center">
+            <i class="bi bi-cart-x display-4 text-body-secondary mb-3 d-block" aria-hidden="true"></i>
+            <h2 class="h5">Tu carrito está vacío</h2>
+            <p class="text-body-secondary mb-4">Explora nuestros recorridos por Arica y agrega tus cupos para reservar.</p>
+            <a class="btn btn-primary" href="{% url 'tours:listar_tours' %}">Ver tours disponibles</a>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

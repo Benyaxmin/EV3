@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Conectando con Webpay | Turismo Arica{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center my-5">
+    <div class="col-md-6">
+        <div class="card shadow-sm text-center">
+            <div class="card-body p-5">
+                <div class="spinner-border text-warning mb-3" role="status">
+                    <span class="visually-hidden">Cargando...</span>
+                </div>
+                <h1 class="h4">Redirigiendo a Webpay Plus</h1>
+                <p class="text-body-secondary mb-4">Por favor espera unos segundos mientras te conectamos con el portal de pago seguro de Transbank.</p>
+
+                <form id="form-webpay" action="{{ url }}" method="POST">
+                    <input type="hidden" name="token_ws" value="{{ token }}">
+                    <button type="submit" class="btn btn-warning fw-semibold">
+                        Continuar a Webpay
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.getElementById("form-webpay").submit();
+    });
+</script>
+{% endblock %}

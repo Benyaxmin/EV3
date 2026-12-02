@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Orden #{{ orden.id }} | Turismo Arica{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <h1 class="h2 mb-0">Detalle de Orden #{{ orden.id }}</h1>
+    {% if user.perfil.rol.nombre == 'Administrador' or user.is_superuser %}
+        <a class="btn btn-outline-secondary btn-sm" href="{% url 'carrito:todas_las_ordenes' %}">Volver a todas las órdenes</a>
+    {% else %}
+        <a class="btn btn-outline-secondary btn-sm" href="{% url 'carrito:mis_ordenes' %}">Volver a mis órdenes</a>
+    {% endif %}
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body p-4">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Cliente</dt>
+            <dd class="col-sm-9">{{ orden.usuario.user.username }}</dd>
+
+            <dt class="col-sm-3">Fecha de orden</dt>
+            <dd class="col-sm-9">{{ orden.fecha|date:"d/m/Y H:i" }}</dd>
+
+            <dt class="col-sm-3">Estado</dt>
+            <dd class="col-sm-9">
+                {% if orden.estado == 'PAGA' %}
+                    <span class="badge text-bg-success">{{ orden.get_estado_display }}</span>
+                {% elif orden.estado == 'PEND' %}
+                    <span class="badge text-bg-warning">{{ orden.get_estado_display }}</span>
+                {% else %}
+                    <span class="badge text-bg-danger">{{ orden.get_estado_display }}</span>
+                {% endif %}
+            </dd>
+
+            {% if orden.codigo_autorizacion %}
+                <dt class="col-sm-3">Código Autorización</dt>
+                <dd class="col-sm-9">{{ orden.codigo_autorizacion }}</dd>
+            {% endif %}
+        </dl>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Tour</th>
+                    <th class="text-end">Precio Unitario</th>
+                    <th class="text-center">Cupos</th>
+                    <th class="text-end">Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for detalle in orden.detalles.all %}
+                    <tr>
+                        <td>{{ detalle.tour.titulo }}</td>
+                        <td class="text-end">${{ detalle.precio_unitario }}</td>
+                        <td class="text-center">{{ detalle.cantidad }}</td>
+                        <td class="text-end fw-semibold">${{ detalle.subtotal }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot class="table-light">
+                <tr>
+                    <th colspan="3" class="text-end">Total Orden:</th>
+                    <th class="text-end h5 mb-0 fw-bold">${{ orden.total }}</th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+{% endblock %}

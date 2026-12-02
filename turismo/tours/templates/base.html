@@ -23,21 +23,44 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'tours:listar_tours' %}">Explorar tours</a>
                     </li>
-                    {% if user.is_authenticated and user.perfil.rol.nombre == 'Administrador' %}
-                        <li class="nav-item dropdown">
-                            <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                Administración
-                            </button>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="{% url 'tours:crear_tour' %}">Crear tour</a></li>
-                                <li><a class="dropdown-item" href="{% url 'tours:listar_zonas' %}">Gestionar zonas</a></li>
-                                <li><a class="dropdown-item" href="{% url 'tours:listar_guias' %}">Gestionar guías</a></li>
-                            </ul>
-                        </li>
+
+                    {% if user.is_authenticated %}
+                        {% if user.perfil.rol.nombre == 'Usuario General' %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'carrito:mis_ordenes' %}">Mis órdenes</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'reservas:mis_reservas' %}">Mis reservas</a>
+                            </li>
+                        {% elif user.perfil.rol.nombre == 'Guía' %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'reservas:reservas_guia' %}">Reservas de mis tours</a>
+                            </li>
+                        {% elif user.perfil.rol.nombre == 'Administrador' or user.is_superuser %}
+                            <li class="nav-item dropdown">
+                                <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Administración
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="{% url 'tours:crear_tour' %}">Crear tour</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'tours:listar_zonas' %}">Gestionar zonas</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'tours:listar_guias' %}">Gestionar guías</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="{% url 'carrito:todas_las_ordenes' %}">Todas las órdenes</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'reservas:todas_las_reservas' %}">Todas las reservas</a></li>
+                                </ul>
+                            </li>
+                        {% endif %}
                     {% endif %}
                 </ul>
+
                 <div class="d-flex flex-wrap gap-2 align-items-center pb-2 pb-lg-0">
                     {% if user.is_authenticated %}
+                        {% if user.perfil.rol.nombre == 'Usuario General' %}
+                            <a class="btn btn-warning btn-sm fw-semibold" href="{% url 'carrito:ver_carrito' %}">
+                                <i class="bi bi-cart3 me-1" aria-hidden="true"></i>Carrito
+                            </a>
+                        {% endif %}
                         <a class="btn btn-outline-light btn-sm" href="{% url 'usuarios:mi_cuenta' %}">{{ user.username }}</a>
                         <form method="post" action="{% url 'usuarios:cerrar_sesion' %}">
                             {% csrf_token %}

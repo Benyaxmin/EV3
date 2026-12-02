@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Pago No Completado | Turismo Arica{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card shadow-sm border-danger">
+            <div class="card-body p-4 p-md-5 text-center">
+                <i class="bi bi-x-circle-fill text-danger display-3 mb-3 d-block" aria-hidden="true"></i>
+                <h1 class="h2 text-danger">Pago rechazado o anulado</h1>
+                <p class="text-body-secondary mb-4">
+                    No se realizó ningún cargo a tu tarjeta. Tus tours siguen guardados en el carrito por si deseas intentarlo nuevamente.
+                </p>
+                {% if orden %}
+                    <p class="small text-body-secondary mb-4">Referencia: Orden #{{ orden.id }} ({{ orden.get_estado_display }})</p>
+                {% endif %}
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <a class="btn btn-warning fw-semibold" href="{% url 'carrito:ver_carrito' %}">Volver al carrito</a>
+                    <a class="btn btn-outline-secondary" href="{% url 'tours:listar_tours' %}">Explorar tours</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

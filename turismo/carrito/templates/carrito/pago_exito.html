@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Pago Aprobado | Turismo Arica{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card shadow-sm border-success">
+            <div class="card-body p-4 p-md-5 text-center">
+                <i class="bi bi-check-circle-fill text-success display-3 mb-3 d-block" aria-hidden="true"></i>
+                <h1 class="h2 text-success">¡Pago realizado con éxito!</h1>
+                <p class="text-body-secondary mb-4">Tus cupos han sido reservados y confirmados automáticamente.</p>
+
+                <div class="card bg-light text-start mb-4">
+                    <div class="card-body">
+                        <dl class="row mb-0">
+                            <dt class="col-sm-5">N° de Orden</dt>
+                            <dd class="col-sm-7 fw-semibold">#{{ orden.id }}</dd>
+
+                            <dt class="col-sm-5">Fecha</dt>
+                            <dd class="col-sm-7">{{ orden.fecha|date:"d/m/Y H:i" }}</dd>
+
+                            <dt class="col-sm-5">Código Autorización</dt>
+                            <dd class="col-sm-7">{{ orden.codigo_autorizacion|default:"-" }}</dd>
+
+                            <dt class="col-sm-5">Total Pagado</dt>
+                            <dd class="col-sm-7 fw-bold">${{ orden.total }}</dd>
+                        </dl>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <a class="btn btn-primary" href="{% url 'carrito:detalle_orden' orden.id %}">Ver detalle de orden</a>
+                    <a class="btn btn-outline-secondary" href="{% url 'tours:listar_tours' %}">Volver a tours</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
