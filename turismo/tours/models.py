@@ -1,5 +1,6 @@
 from django.contrib.auth.models import User
 from django.db import models
+from usuarios.models import Perfil
 
 
 class ZonaTuristica(models.Model):
