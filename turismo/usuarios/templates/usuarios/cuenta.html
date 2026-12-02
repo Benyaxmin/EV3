@@ -1,0 +1,11 @@
+<h1>{{ titulo }}</h1>
+<p>Hola, {{ user.username }}.</p>
+
+{% if user.perfil.rol.nombre == "Administrador" %}
+    <a href="{% url 'usuarios:panel' %}">Panel del administrador</a>
+{% endif %}
+
+<form method="post" action="{% url 'usuarios:cerrar_sesion' %}">
+    {% csrf_token %}
+    <button type="submit">Cerrar sesión</button>
+</form>
