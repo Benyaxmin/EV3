@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Tours | Turismo Arica{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <h1 class="h2 mb-0">Tours</h1>
+    {% if es_admin %}
+        <a class="btn btn-primary" href="{% url 'tours:crear_tour' %}">Crear tour</a>
+    {% endif %}
+</div>
+
+<div class="row g-3">
+    {% for tour in tours %}
+        <div class="col-md-6 col-lg-4">
+            <article class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <p class="small text-body-secondary mb-2">{{ tour.zona }} · {{ tour.fecha_actividad }}</p>
+                    <h2 class="h5">{{ tour.titulo }}</h2>
+                    <p class="mb-3">${{ tour.precio }} por persona</p>
+                    <a class="btn btn-outline-primary" href="{% url 'tours:detalle_tour' tour.pk %}">Ver detalle</a>
+                </div>
+            </article>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <p class="alert alert-info">Todavía no hay tours registrados.</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

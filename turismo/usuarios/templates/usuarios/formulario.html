@@ -1,10 +1,30 @@
-<h1>{{ titulo }}</h1>
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block title %}{{ titulo }} | Turismo Arica{% endblock %}
 
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">{{ titulo }}</button>
-</form>
-
-<a href="{% url 'usuarios:registro' %}">Crear cuenta</a>
-<a href="{% url 'usuarios:iniciar_sesion' %}">Iniciar sesión</a>
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h2 mb-4">{{ titulo }}</h1>
+                <form method="post">
+                    {% csrf_token %}
+                    {% if next %}
+                        <input type="hidden" name="next" value="{{ next }}">
+                    {% endif %}
+                    {{ form|crispy }}
+                    <button class="btn btn-primary w-100" type="submit">{{ titulo }}</button>
+                </form>
+                <div class="d-flex flex-wrap gap-3 mt-3">
+                    {% if request.resolver_match.url_name == 'registro' %}
+                        <a href="{% url 'usuarios:iniciar_sesion' %}">Iniciar sesión</a>
+                    {% else %}
+                        <a href="{% url 'usuarios:registro' %}">Crear cuenta</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

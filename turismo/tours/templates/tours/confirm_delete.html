@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Eliminar registro | Turismo Arica{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3">Eliminar {{ objeto }}</h1>
+                {% if error %}
+                    <div class="alert alert-danger" role="alert">{{ error }}</div>
+                {% else %}
+                    <p>¿Quieres eliminar este registro?</p>
+                {% endif %}
+                <form method="post" class="d-flex flex-wrap gap-2">
+                    {% csrf_token %}
+                    <button class="btn btn-danger" type="submit">Confirmar eliminación</button>
+                    <a class="btn btn-outline-secondary" href="{% url destino %}">Volver</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
